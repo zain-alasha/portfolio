@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زين العشا | مطور واجهات أمامية</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #2563eb;
+        }
+        nav a {
+            color: #334155;
+            text-decoration: none;
+            margin-right: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #2563eb;
+        }
+        .hero {
+            text-align: center;
+            padding: 110px 20px 90px;
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 50%, #f8fafc 100%);
+            border-bottom: 1px solid #dbeafe;
+        }
+        .badge-title {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #1d4ed8;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        .hero h1 {
+            font-size: 52px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .hero h1 span {
+            color: #2563eb;
+        }
+        .hero p {
+            font-size: 20px;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto 35px;
+            line-height: 1.7;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px 30px;
+            border-radius: 16px;
+            border: 1px solid #dbeafe;
+        }
+        .stat-item h3 {
+            font-size: 32px;
+            color: #2563eb;
+            font-weight: 900;
+        }
+        .stat-item p {
+            font-size: 16px;
+            color: #475569;
+            margin: 0;
+        }
+        .skills, .services, .projects, .contact {
+            padding: 80px 50px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 38px;
+            color: #0f172a;
+            margin-bottom: 50px;
+        }
+        h2 span {
+            color: #2563eb;
+        }
+        .skills-grid, .services-grid, .projects-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .skill-tag {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: 0.3s;
+        }
+        .skill-tag:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-5px);
+        }
+        .services {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .service-card {
+            background-color: #f8fafc;
+            padding: 35px 25px;
+            border-radius: 20px;
+            width: 320px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            transform: translateY(-8px);
+        }
+        .service-card h3 {
+            font-size: 22px;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: #475569;
+            line-height: 1.6;
+        }
+        .btn-small {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #0f172a;
+            color: white;
+            padding: 10px 25px;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-small:hover {
+            background-color: #2563eb;
+        }
+        .project-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            width: 450px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-align: right;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+        }
+        .project-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .project-info {
+            padding: 25px;
+        }
+        .project-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .project-info p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .tech-badges span {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .contact {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            border-top: 1px solid #dbeafe;
+        }
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+        }
+        .contact-box p {
+            font-size: 19px;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .project-card {
+                width: 100%;
+            }
+        }
+    </style>
+    <body>
+
+    <header>
+        <div class="logo">زين العشا</div>
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#skills">مهاراتي</a>
+            <a href="#services">خدماتي</a>
+            <a href="#projects">أعمالي</a>
+            <a href="#contact">تواصل معي</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="badge-title">مطور واجهات أمامية (Front-End Developer)</span>
+        <h1>مرحباً، أنا <span>زين العشا</span><br>أحوّل أفكارك إلى مواقع عصرية</h1>
+        <p>متخصص في تصميم وبناء صفحات الهبوط والمواقع التفاعلية السريعة والمتجاوبة مع جميع الشاشات بأعلى جودة وأدق التفاصيل.</p>
+        <a href="#projects" class="btn">شاهد معرض أعمالي</a>
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>تجاوب مع الجوال</p>
+            </div>
+            <div class="stat-item">
+                <h3>+3</h3>
+                <p>مشاريع متكاملة</p>
+            </div>
+            <div class="stat-item">
+                <h3>سريع</h3>
+                <p>تسليم والتزام بالمواعيد</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2>مهاراتي <span>التقنية</span></h2>
+        <div class="skills-grid">
+            <div class="skill-tag">HTML5</div>
+            <div class="skill-tag">CSS3</div>
+            <div class="skill-tag">تصميم متجاوب (Responsive)</div>
+            <div class="skill-tag">Flexbox & Grid</div>
+            <div class="skill-tag">صفحات الهبوط (Landing Pages)</div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>ماذا <span>أقدم لك؟</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>تصميم واجهات عصرية</h3>
+                <p>أصمم مواقع بألوان متناسقة وخطوط واضحة تجذب الزوار وتزيد ثقتهم بعلامتك التجارية.</p>
+            </div>
+            <div class="service-card">
+                <h3>متوافق مع جميع الشاشات</h3>
+                <p>موقعك سيعمل بسلاسة وجمال تام على الكمبيوتر، التابلت، وجميع هواتف الأندرويد والآيفون.</p>
+            </div>
+            <div class="service-card">
+                <h3>سرعة وأداء عالي</h3>
+                <p>كتابة كود نظيف ومرتب يضمن سرعة تحميل الصفحة وعدم تعليقها أثناء التصفح.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2>أحدث <span>أعمالي</span></h2>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <img src="aura.png" alt="متجر AURA">
+                <div class="project-info">
+                    <h3>متجر AURA للسماعات الذكية</h3>
+                    <p>صفحة هبوط تسويقية فخمة بتصميم داكن مع عرض المميزات، آراء العملاء، وباقات الأسعار.</p>
+                    <div class="tech-badges">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Responsive</span>
+                    </div>
+                    <a href="project-1/index.html" target="_blank" class="btn-small">معاينة الموقع</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="burger-site.png" alt="مطعم BURGER HOUSE">
+                <div class="project-info">
+                    <h3>مطعم BURGER HOUSE</h3>
+                    <p>موقع متكامل لمطعم برجر عصري يضم قائمة طعام مقسمة، عروض خاصة، ونموذج حجز سريع.</p>
+                    <div class="tech-badges">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>UI Design</span>
+                    </div>
+                    <a href="project-2/index.html" target="_blank" class="btn-small">معاينة الموقع</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>هل لديك مشروع؟ <span>لنتحدث!</span></h2>
+        <div class="contact-box">
+            <p>أنا متاح حالياً لاستقبال مشاريع تصميم وبناء المواقع وصفحات الهبوط. تواصل معي وسأرد عليك في أقرب وقت.</p>
+            <a href="https://wa.me" target="_blank" class="btn">تواصل معي عبر واتساب</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>تم التصميم والتطوير بواسطة زين العشا &copy; 2026</p>
+    </footer>
+
+</body>
+</html>
+
+</head>
+
